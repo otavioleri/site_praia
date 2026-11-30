@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Viagem para Praia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/inicio">🏖️ PraiaTrip</a>
+    <nav><span>Olá, <strong><%= usuario.nome %></strong></span><a class="btn small ghost" href="/logout">Sair</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="tag">Viagem 2027</span>
+        <h1>Um dia incrível na praia espera por você!</h1>
+        <p>Confira as informações, garanta sua vaga e prepare o protetor solar.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/inscricao"><%= inscrito ? 'Editar minha inscrição' : 'Quero me inscrever' %></a>
+          <% if (inscrito) { %><a class="btn secondary" href="/confirmacao">Ver inscrição</a><% } %>
+        </div>
+      </div>
+      <div class="sun-card" aria-hidden="true">☀️<span>🌊</span></div>
+    </section>
+
+    <section class="container">
+      <div class="section-title"><span>Informações principais</span><h2>Detalhes da viagem</h2></div>
+      <div class="info-grid">
+        <article class="info-card"><div class="icon">📍</div><h3>Destino</h3><p><%= viagem.destino %></p></article>
+        <article class="info-card"><div class="icon">📅</div><h3>Data</h3><p><%= viagem.data %></p></article>
+        <article class="info-card"><div class="icon">💰</div><h3>Valor</h3><p><%= viagem.valor %> por pessoa</p></article>
+        <article class="info-card"><div class="icon">🚌</div><h3>Horários</h3><p>Saída: <%= viagem.saida %><br>Retorno: <%= viagem.retorno %></p></article>
+      </div>
+
+      <section class="details-panel">
+        <div>
+          <h2>O que está incluso?</h2>
+          <ul class="check-list"><% viagem.incluso.forEach(item => { %><li>✓ <%= item %></li><% }) %></ul>
+        </div>
+        <div class="vacancies"><strong><%= viagem.vagas %></strong><span>vagas disponíveis inicialmente</span></div>
+      </section>
+
+      <section class="cta">
+        <div><h2>Vamos para a praia?</h2><p>Preencha o formulário com seus dados e escolha a forma de pagamento.</p></div>
+        <a class="btn light" href="/inscricao">Fazer inscrição</a>
+      </section>
+    </section>
+  </main>
+  <footer>Projeto escolar • Viagem para Praia • 2026</footer>
+</body>
+</html>
