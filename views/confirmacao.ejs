@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmação | Viagem para Praia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/inicio">🏖️ PraiaTrip</a>
+    <nav><a class="btn small ghost" href="/inicio">Início</a></nav>
+  </header>
+  <main class="container narrow confirmation-wrap">
+    <section class="confirmation-card">
+      <div class="big-check">✓</div>
+      <span class="tag">Inscrição confirmada</span>
+      <h1>Pronto, <%= usuario.nome %>!</h1>
+      <p>Sua inscrição para a viagem foi registrada com sucesso.</p>
+      <div class="receipt">
+        <div><span>Destino</span><strong><%= viagem.destino %></strong></div>
+        <div><span>Data</span><strong><%= viagem.data %></strong></div>
+        <div><span>Valor</span><strong><%= viagem.valor %></strong></div>
+        <div><span>Pagamento</span><strong><%= inscricao.pagamento %></strong></div>
+      </div>
+      <div class="hero-actions center">
+        <a class="btn secondary" href="/inscricao">Editar inscrição</a>
+        <a class="btn primary" href="/inicio">Voltar ao início</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
