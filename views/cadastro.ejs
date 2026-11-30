@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro | Viagem para Praia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand">🏖️ Viagem para Praia</div>
+    <h1>Criar conta</h1>
+    <p class="muted">Faça seu cadastro para poder se inscrever na viagem.</p>
+    <% if (erro) { %><div class="alert error"><%= erro %></div><% } %>
+    <form action="/cadastro" method="POST" class="form-grid">
+      <label>Nome<input type="text" name="nome" placeholder="Seu nome" required></label>
+      <label>E-mail<input type="email" name="email" placeholder="seuemail@email.com" required></label>
+      <label>Senha<input type="password" name="senha" minlength="4" placeholder="Mínimo 4 caracteres" required></label>
+      <label>Confirmar senha<input type="password" name="confirmarSenha" minlength="4" placeholder="Repita a senha" required></label>
+      <button class="btn primary" type="submit">Cadastrar</button>
+    </form>
+    <p class="auth-link">Já tem conta? <a href="/login">Entrar</a></p>
+  </main>
+</body>
+</html>
