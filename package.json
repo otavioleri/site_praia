@@ -1,0 +1,12 @@
+{
+  "name": "viagem-praia",
+  "version": "1.0.0",
+  "description": "Projeto escolar simples de inscrição para uma viagem à praia, com cadastro, login, EJS e responsividade.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}
