@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Viagem para Praia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand">🏖️ Viagem para Praia</div>
+    <h1>Bem-vindo!</h1>
+    <p class="muted">Entre na sua conta para ver os detalhes da viagem.</p>
+    <% if (erro) { %><div class="alert error"><%= erro %></div><% } %>
+    <form action="/login" method="POST" class="form-grid">
+      <label>E-mail<input type="email" name="email" placeholder="seuemail@email.com" required></label>
+      <label>Senha<input type="password" name="senha" placeholder="Sua senha" required></label>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+    <p class="auth-link">Ainda não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+  </main>
+</body>
+</html>
