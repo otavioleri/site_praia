@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrição | Viagem para Praia</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/inicio">🏖️ PraiaTrip</a>
+    <nav><a class="btn small ghost" href="/inicio">Voltar</a></nav>
+  </header>
+
+  <main class="container narrow">
+    <div class="page-heading">
+      <span class="tag">Formulário</span>
+      <h1><%= existente && existente.id ? 'Editar inscrição' : 'Inscrição para a viagem' %></h1>
+      <p><%= viagem.destino %> • <%= viagem.data %> • <%= viagem.valor %></p>
+    </div>
+
+    <% if (erro) { %><div class="alert error"><%= erro %></div><% } %>
+
+    <form action="/inscricao" method="POST" class="form-card">
+      <div class="two-cols">
+        <label>Nome completo *<input type="text" name="nomeCompleto" value="<%= existente?.nomeCompleto || usuario.nome %>" required></label>
+        <label>Idade *<input type="number" name="idade" min="1" max="120" value="<%= existente?.idade || '' %>" required></label>
+      </div>
+      <div class="two-cols">
+        <label>Telefone *<input type="tel" name="telefone" id="telefone" placeholder="(15) 99999-9999" value="<%= existente?.telefone || '' %>" required></label>
+        <label>CPF ou RG *<input type="text" name="documento" placeholder="Documento" value="<%= existente?.documento || '' %>" required></label>
+      </div>
+      <div class="two-cols">
+        <label>Forma de pagamento *
+          <select name="pagamento" required>
+            <option value="">Selecione</option>
+            <option value="Pix" <%= existente?.pagamento === 'Pix' ? 'selected' : '' %>>Pix</option>
+            <option value="Dinheiro" <%= existente?.pagamento === 'Dinheiro' ? 'selected' : '' %>>Dinheiro</option>
+            <option value="Cartão" <%= existente?.pagamento === 'Cartão' ? 'selected' : '' %>>Cartão</option>
+          </select>
+        </label>
+        <label>Contato de emergência *<input type="text" name="emergencia" placeholder="Nome e telefone" value="<%= existente?.emergencia || '' %>" required></label>
+      </div>
+      <label>Observações<textarea name="observacoes" rows="4" placeholder="Alergia, necessidade especial ou outra informação..."><%= existente?.observacoes || '' %></textarea></label>
+      <label class="checkbox-line"><input type="checkbox" name="termos" required> Confirmo que os dados informados estão corretos e desejo participar da viagem.</label>
+      <button class="btn primary full" type="submit"><%= existente && existente.id ? 'Salvar alterações' : 'Confirmar inscrição' %></button>
+    </form>
+  </main>
+  <footer>Projeto escolar • Viagem para Praia • 2026</footer>
+</body>
+</html>
